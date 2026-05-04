@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephen Dinh — Treasury & Finance Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --teal: #0e7c86;
+    --gold: #c9a84c;
+    --cream: #f5f0e8;
+    --gray: #4a5568;
+    --light: #e8e4dc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,124,134,0.15) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-name span { color: var(--teal); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: rgba(245,240,232,0.6);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .stat { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 6px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 100px 8vw;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    margin-bottom: 64px;
+    line-height: 1.2;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--teal), var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 64px;
+    padding-left: 32px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -38px; top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 4px rgba(14,124,134,0.2);
+  }
+
+  .timeline-item:nth-child(1) .timeline-dot { background: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,0.2); }
+
+  .timeline-period {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .timeline-item:nth-child(1) .timeline-period { color: var(--gold); }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .timeline-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid rgba(14,124,134,0.4);
+    color: var(--teal);
+    border-radius: 20px;
+  }
+
+  .tag.gold {
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold);
+  }
+
+  /* ── DEALS ── */
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .deal-card {
+    background: var(--navy);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+
+  .deal-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .deal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--teal);
+    transition: height 0.4s ease;
+  }
+
+  .deal-card:nth-child(2)::before { background: var(--gold); }
+  .deal-card:nth-child(3)::before { background: linear-gradient(to bottom, var(--teal), var(--gold)); }
+
+  .deal-card:hover::before { height: 100%; }
+
+  .deal-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .deal-card:nth-child(1) .deal-amount { color: var(--teal); }
+
+  .deal-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .deal-detail {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.55);
+  }
+
+  .deal-banks {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.35);
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { background: rgba(14,124,134,0.04); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+
+  .skill-group { }
+
+  .skill-group-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.5s ease;
+  }
+
+  .skill-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .skill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .skill-text {
+    font-size: 14px;
+    color: rgba(245,240,232,0.75);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    text-align: center;
+    padding: 120px 8vw;
+    background: linear-gradient(to bottom, transparent, rgba(14,124,134,0.05));
+  }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    margin-bottom: 24px;
+  }
+
+  .contact-title span { color: var(--teal); }
+
+  .contact-sub {
+    font-size: 16px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border: 1px solid rgba(245,240,232,0.2);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+
+  .contact-link:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: rgba(14,124,134,0.05);
+  }
+
+  .contact-link.primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  .contact-link.primary:hover {
+    background: transparent;
+    color: var(--teal);
+  }
+
+  /* ── VISA BADGE ── */
+  .visa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(14,124,134,0.1);
+    border: 1px solid rgba(14,124,134,0.3);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--teal);
+    margin-top: 32px;
+  }
+
+  .visa-dot {
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--teal), var(--gold));
+    margin-bottom: 48px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero-stats { gap: 32px; }
+    .deal-card { padding: 36px 28px; }
+    section { padding: 80px 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Treasury and Finance Professional</p>
+  <h1 class="hero-name">Stephen<br><span>(Dinh Van Vu)</span></h1>
+  <p class="hero-sub">15 years building treasury functions, managing capital adequacy, and mobilising funding across international banking and consumer finance.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">600M+</div>
+      <div class="stat-label">USD Funding Mobilised</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Regulatory Breaches</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Treasury Functions Built</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CAREER TIMELINE -->
+<section>
+  <p class="section-label">Career</p>
+  <h2 class="section-title">The Journey</h2>
+  <div class="divider"></div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2019 – 2025</div>
+      <h3 class="timeline-role">Head of Finance Division</h3>
+      <p class="timeline-company">Shinhan Vietnam Finance Co., Ltd — Consumer Finance, ~USD 500M portfolio, subsidiary of Shinhan Financial Group Korea</p>
+      <p class="timeline-body">Built the Treasury department from scratch for a newly licensed NBFI. Designed liquidity frameworks, capital adequacy monitoring aligned to Basel requirements, and ALCO governance. Managed relationships with major international banks and mobilised over USD 400M in new credit lines. Produced all regulatory submissions to the State Bank of Vietnam with zero breaches across six years.</p>
+      <div class="timeline-tags">
+        <span class="tag gold">Treasury Setup</span>
+        <span class="tag gold">Basel / CAR</span>
+        <span class="tag gold">ALCO</span>
+        <span class="tag gold">Liquidity Management</span>
+        <span class="tag gold">IFRS Reporting</span>
+        <span class="tag gold">400M+ USD Funding</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2017 – 2018</div>
+      <h3 class="timeline-role">Treasury Manager</h3>
+      <p class="timeline-company">Home Credit Vietnam Finance Co., Ltd — International Consumer Finance Group</p>
+      <p class="timeline-body">Managed end-to-end treasury operations for a high-growth NBFI. Led and closed a USD 80M syndicated loan facility led by Credit Suisse within 4 months. Issued thousands of billions VND in Certificates of Deposit and established USD 200M in new credit lines with HSBC, Deutsche Bank, and others.</p>
+      <div class="timeline-tags">
+        <span class="tag">Syndicated Loans</span>
+        <span class="tag">CD Issuance</span>
+        <span class="tag">Credit Suisse</span>
+        <span class="tag">HSBC</span>
+        <span class="tag">Deutsche Bank</span>
+        <span class="tag">200M USD Lines</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2016 – 2017</div>
+      <h3 class="timeline-role">ALM and FX Supervisor</h3>
+      <p class="timeline-company">Bank of Tokyo-Mitsubishi UFJ (MUFG), HCMC Branch — Japanese Megabank, Global Top 5</p>
+      <p class="timeline-body">Managed the branch balance sheet, asset-liability mismatches, and FX positions under MUFG group treasury standards. Prepared ALM reports and liquidity regulatory submissions for both the State Bank of Vietnam and MUFG Tokyo head office.</p>
+      <div class="timeline-tags">
+        <span class="tag">ALM</span>
+        <span class="tag">FX Management</span>
+        <span class="tag">Regulatory Reporting</span>
+        <span class="tag">MUFG Standards</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2007 – 2016</div>
+      <h3 class="timeline-role">Staff to Treasury and Trade Finance Manager</h3>
+      <p class="timeline-company">Industrial Bank of Korea (IBK), HCMC Branch — Korean State-Owned Bank, Top 10 Korea</p>
+      <p class="timeline-body">Joined as a teller in 2007 and progressed through trade finance and treasury roles over 9 years to manage the Treasury and Trade Finance Department. Managed branch liquidity, FX operations, capital adequacy reporting, Letters of Credit, and correspondent banking relationships globally.</p>
+      <div class="timeline-tags">
+        <span class="tag">9-Year Progression</span>
+        <span class="tag">Trade Finance</span>
+        <span class="tag">LC / Bills</span>
+        <span class="tag">FX Dealing</span>
+        <span class="tag">Capital Adequacy</span>
+        <span class="tag">Correspondent Banking</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KEY DEALS -->
+<section style="background: rgba(255,255,255,0.01); padding-top: 0;">
+  <p class="section-label">Transactions</p>
+  <h2 class="section-title">Key Deals</h2>
+  <div class="divider"></div>
+
+  <div class="deals-grid">
+    <div class="deal-card">
+      <div class="deal-amount">USD 80M</div>
+      <div class="deal-title">Syndicated Loan Facility</div>
+      <div class="deal-detail">Closed a USD 80M syndicated loan led by Credit Suisse for Home Credit Vietnam within 4 months. Managed deal structuring, lender coordination, and documentation through to closing.</div>
+      <div class="deal-banks">Lead Arranger: Credit Suisse</div>
+    </div>
+
+    <div class="deal-card">
+      <div class="deal-amount">600M+</div>
+      <div class="deal-title">New Credit Facilities</div>
+      <div class="deal-detail">Built and maintained credit relationships with SMBC, Mizuho, Fubon, HSBC, ANZ, Deutsche Bank and others. Total new credit lines mobilised across Shinhan Finance and Home Credit exceed USD 600M.</div>
+      <div class="deal-banks">Banks: SMBC, Mizuho, HSBC, ANZ, Fubon, Deutsche</div>
+    </div>
+
+    <div class="deal-card">
+      <div class="deal-amount">Thousands</div>
+      <div class="deal-title">Bond and Certificate of Deposit Issuance</div>
+      <div class="deal-detail">Led the issuance of bonds and thousands of billions VND in Certificates of Deposit at Home Credit Vietnam as part of the domestic funding diversification strategy, broadening the investor base across both retail and institutional markets.</div>
+      <div class="deal-banks">Market: Vietnam domestic capital market</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section">
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title">Skills and Systems</h2>
+  <div class="divider"></div>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Treasury</div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Liquidity Management and Forecasting</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Capital Adequacy and Basel Framework</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Asset Liability Management (ALM)</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">FX and Market Risk</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Treasury Framework Design</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">ALCO Governance</span></div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Finance</div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">IFRS Financial Reporting</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Budgeting and Forecasting</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">FP&A and Variance Analysis</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Financial Modelling</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">External Audit Management</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Tax Compliance</span></div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Systems</div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Bloomberg Terminal</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Refinitiv</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">SAP</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Power BI</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Xero (Advisor Certificate)</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Advanced Excel</span></div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Education</div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Master of Finance, Risk Analytics — Massey University NZ</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">CPA Australia — near completion</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Bloomberg Market Concepts Certificate</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-text">Bachelor of Commerce and Trade — UEH Vietnam</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <p class="section-label">Get in touch</p>
+  <h2 class="contact-title">Open to <span>Opportunities</span></h2>
+  <p class="contact-sub">Based in Auckland, New Zealand. Available immediately.<br>Open to treasury, finance, and FP&A roles.</p>
+  <div class="contact-links">
+    <a href="mailto:vudinhvan1102@gmail.com" class="contact-link primary">vudinhvan1102@gmail.com</a>
+    <a href="tel:+64022499 7352" class="contact-link">+64 022 499 7352</a>
+    <a href="https://linkedin.com/in/" class="contact-link">LinkedIn</a>
+  </div>
+  <div>
+    <div class="visa-badge">
+      <div class="visa-dot"></div>
+      NZ Work Visa — No Restrictions &nbsp;|&nbsp; SMC Residency August 2026
+    </div>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.dataset.delay = i * 150;
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('.deal-card').forEach((el, i) => {
+    el.dataset.delay = i * 120;
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('.skill-item').forEach((el, i) => {
+    el.dataset.delay = i * 60;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
